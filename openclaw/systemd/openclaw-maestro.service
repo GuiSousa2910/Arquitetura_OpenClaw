@@ -1,0 +1,12 @@
+[Unit]
+Description=Maestro panel for OpenClaw
+After=openclaw-gateway.service
+
+[Service]
+WorkingDirectory=/home/usuario/projects/openclaw-maestro
+ExecStart=/home/usuario/.nvm/versions/node/v26.14.0/bin/node /home/usuario/projects/openclaw-maestro/server/index.ts
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

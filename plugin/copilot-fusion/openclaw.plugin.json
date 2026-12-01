@@ -1,0 +1,13 @@
+{
+  "id": "copilot-fusion",
+  "name": "Copilot Fusion",
+  "description": "Run GitHub Copilot Fusion through the Copilot CLI, read-only",
+  "cliBackends": ["copilot-fusion"],
+  "setup": { "cliBackends": ["copilot-fusion"], "requiresRuntime": false },
+  "activation": { "onStartup": false },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": { "directories": { "type": "array", "items": { "type": "string" } } }
+  }
+}

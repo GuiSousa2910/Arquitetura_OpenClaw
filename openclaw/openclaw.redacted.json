@@ -1,0 +1,332 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "/home/usuario/.openclaw/workspace",
+      "systemAgent": {
+        "agentId": "main"
+      },
+      "subagents": {
+        "maxSpawnDepth": 2
+      },
+      "models": {
+        "anthropic/claude-opus-5-5": {
+          "agentRuntime": {
+            "id": "claude-cli"
+          }
+        },
+        "anthropic/*": {
+          "agentRuntime": {
+            "id": "claude-cli"
+          }
+        }
+      }
+    },
+    "ownership": "explicit",
+    "entries": {
+      "main": {
+        "name": "main",
+        "workspace": "/home/usuario/.openclaw/workspace",
+        "agentDir": "/home/usuario/.openclaw/agents/main/agent",
+        "identity": {
+          "name": "main"
+        },
+        "model": {
+          "primary": "openai/gpt-6.2-sol",
+          "fallbacks": [
+            "github-copilot/gpt-6.2-sol"
+          ]
+        },
+        "subagents": {
+          "allowAgents": [
+            "arquiteto",
+            "backend",
+            "frontend",
+            "testes",
+            "revisor",
+            "rapido",
+            "fusion"
+          ]
+        },
+        "tools": {
+          "profile": "coding",
+          "allow": [
+            "group:fs",
+            "group:runtime",
+            "group:web",
+            "group:sessions",
+            "group:memory",
+            "ask_user"
+          ]
+        },
+        "skills": []
+      },
+      "arquiteto": {
+        "name": "arquiteto",
+        "workspace": "/home/usuario/.openclaw-maestro/workspaces/arquiteto",
+        "agentDir": "/home/usuario/.openclaw/agents/arquiteto/agent",
+        "identity": {
+          "name": "arquiteto"
+        },
+        "model": {
+          "primary": "anthropic/claude-opus-5-5",
+          "fallbacks": [
+            "openai/gpt-6.2-astra",
+            "github-copilot/claude-opus-5.5"
+          ]
+        },
+        "skills": [],
+        "tools": {
+          "profile": "coding",
+          "allow": [
+            "group:fs",
+            "group:runtime",
+            "group:web"
+          ],
+          "deny": [
+            "write",
+            "edit",
+            "apply_patch"
+          ]
+        },
+        "thinkingDefault": "high"
+      },
+      "backend": {
+        "name": "backend",
+        "workspace": "/home/usuario/.openclaw-maestro/workspaces/backend",
+        "agentDir": "/home/usuario/.openclaw/agents/backend/agent",
+        "identity": {
+          "name": "backend"
+        },
+        "model": {
+          "primary": "openai/gpt-6.2-sol",
+          "fallbacks": [
+            "github-copilot/claude-sonnet-5.5"
+          ]
+        },
+        "skills": [],
+        "tools": {
+          "profile": "coding",
+          "allow": [
+            "group:fs",
+            "group:runtime",
+            "group:web"
+          ]
+        }
+      },
+      "frontend": {
+        "name": "frontend",
+        "workspace": "/home/usuario/.openclaw-maestro/workspaces/frontend",
+        "agentDir": "/home/usuario/.openclaw/agents/frontend/agent",
+        "identity": {
+          "name": "frontend"
+        },
+        "model": {
+          "primary": "github-copilot/claude-sonnet-5.5",
+          "fallbacks": [
+            "openai/gpt-6.2-sol"
+          ]
+        },
+        "skills": [],
+        "tools": {
+          "profile": "coding",
+          "allow": [
+            "group:fs",
+            "group:runtime",
+            "group:web"
+          ]
+        }
+      },
+      "testes": {
+        "name": "testes",
+        "workspace": "/home/usuario/.openclaw-maestro/workspaces/testes",
+        "agentDir": "/home/usuario/.openclaw/agents/testes/agent",
+        "identity": {
+          "name": "testes"
+        },
+        "model": {
+          "primary": "github-copilot/claude-haiku-5.5",
+          "fallbacks": [
+            "openai/gpt-6-luna"
+          ]
+        },
+        "skills": [],
+        "tools": {
+          "profile": "coding",
+          "allow": [
+            "group:fs",
+            "group:runtime",
+            "group:web"
+          ]
+        },
+        "thinkingDefault": "low"
+      },
+      "revisor": {
+        "name": "revisor",
+        "workspace": "/home/usuario/.openclaw-maestro/workspaces/revisor",
+        "agentDir": "/home/usuario/.openclaw/agents/revisor/agent",
+        "identity": {
+          "name": "revisor"
+        },
+        "model": {
+          "primary": "anthropic/claude-sonnet-5-5",
+          "fallbacks": [
+            "github-copilot/claude-sonnet-5.5",
+            "openai/gpt-6.2-sol"
+          ]
+        },
+        "skills": [],
+        "tools": {
+          "profile": "coding",
+          "allow": [
+            "group:fs",
+            "group:runtime",
+            "group:web"
+          ],
+          "deny": [
+            "write",
+            "edit",
+            "apply_patch"
+          ]
+        },
+        "thinkingDefault": "high"
+      },
+      "rapido": {
+        "name": "rapido",
+        "workspace": "/home/usuario/.openclaw-maestro/workspaces/rapido",
+        "agentDir": "/home/usuario/.openclaw/agents/rapido/agent",
+        "identity": {
+          "name": "rapido"
+        },
+        "model": {
+          "primary": "openai/gpt-6-luna",
+          "fallbacks": [
+            "github-copilot/claude-haiku-5.5"
+          ]
+        },
+        "skills": [],
+        "tools": {
+          "profile": "coding",
+          "allow": [
+            "group:fs",
+            "group:runtime",
+            "group:web"
+          ]
+        },
+        "thinkingDefault": "low"
+      },
+      "fusion": {
+        "name": "fusion",
+        "workspace": "/home/usuario/.openclaw-maestro/workspaces/fusion",
+        "agentDir": "/home/usuario/.openclaw/agents/fusion/agent",
+        "identity": {
+          "name": "fusion"
+        },
+        "model": {
+          "primary": "copilot-fusion/high",
+          "fallbacks": [
+            "github-copilot/gpt-6.2-sol"
+          ]
+        },
+        "skills": []
+      }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "anthropic": {
+        "config": {
+          "sessionCatalog": {
+            "enabled": false
+          }
+        }
+      },
+      "acpx": {
+        "enabled": true,
+        "config": {
+          "permissionMode": "approve-reads"
+        }
+      },
+      "codex": {
+        "config": {
+          "sessionCatalog": {
+            "enabled": false
+          }
+        },
+        "enabled": true
+      },
+      "copilot-fusion": {
+        "enabled": true,
+        "config": {
+          "directories": [
+            "/home/usuario/projects",
+            "/mnt/c/Users/usuario-windows/Documents/projeto-a",
+            "/mnt/c/Users/usuario-windows/Documents/projeto-b",
+            "/mnt/c/Users/usuario-windows/Documents/projeto-c",
+            "/mnt/c/Users/usuario-windows/Documents/projeto-d"
+          ]
+        }
+      }
+    },
+    "load": {
+      "paths": [
+        "/home/usuario/projects/openclaw-maestro/plugin/copilot-fusion"
+      ]
+    }
+  },
+  "meta": {
+    "migrations": {
+      "modelPolicyAllowlist": true,
+      "utilityModelSeparation": true,
+      "skillWorkshopPlugin": true,
+      "skillLibraryToolSplit": true
+    },
+    "lastTouchedVersion": "2026.11.12"
+  },
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "<removido>"
+    },
+    "port": 18789,
+    "bind": "loopback",
+    "tailscale": {
+      "mode": "off"
+    }
+  },
+  "tools": {
+    "profile": "full",
+    "exec": {
+      "host": "gateway",
+      "mode": "ask"
+    }
+  },
+  "hooks": {
+    "internal": {
+      "entries": {
+        "session-memory": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "wizard": {
+    "lastRunAt": "2026-11-30T23:57:58.570Z",
+    "lastRunVersion": "2026.11.12",
+    "lastRunCommand": "onboard",
+    "lastRunMode": "local"
+  },
+  "acp": {
+    "enabled": true,
+    "backend": "acpx",
+    "defaultAgent": "codex",
+    "allowedAgents": [
+      "codex",
+      "claude",
+      "copilot"
+    ]
+  },
+  "talk": {
+    "agentId": "main"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "openclaw-copilot-fusion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "openclaw": {
+    "extensions": ["./index.js"],
+    "compat": { "pluginApi": ">=2026.11.12", "minGatewayVersion": "2026.11.12" },
+    "build": { "openclawVersion": "2026.11.12", "pluginSdkVersion": "2026.11.12" }
+  }
+}

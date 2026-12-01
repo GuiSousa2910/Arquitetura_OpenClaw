@@ -1,0 +1,167 @@
+{
+  "managed": true,
+  "autoFailover": true,
+  "threshold": 85,
+  "slots": [
+    {
+      "id": "codex",
+      "label": "Codex (ChatGPT)",
+      "enabled": true,
+      "providers": [
+        "openai"
+      ],
+      "acp": [
+        "codex"
+      ]
+    },
+    {
+      "id": "copilot",
+      "label": "GitHub Copilot",
+      "enabled": true,
+      "providers": [
+        "github-copilot"
+      ],
+      "acp": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "claude",
+      "label": "Claude (temporário)",
+      "enabled": true,
+      "providers": [
+        "anthropic"
+      ],
+      "acp": [
+        "claude"
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "id": "main",
+      "description": "Maestro: entende o pedido, planeja, divide em subtarefas e delega. Não implementa.",
+      "chain": [
+        "openai/gpt-6.2-sol",
+        "github-copilot/gpt-6.2-sol"
+      ]
+    },
+    {
+      "id": "arquiteto",
+      "description": "Arquitetura, decisões de design e revisão de planos. Só leitura e análise.",
+      "chain": [
+        "anthropic/claude-opus-5-5",
+        "openai/gpt-6.2-astra",
+        "github-copilot/claude-opus-5.5"
+      ],
+      "effort": "high",
+      "readOnly": true
+    },
+    {
+      "id": "backend",
+      "description": "Implementação de backend, APIs, banco de dados e integrações.",
+      "chain": [
+        "openai/gpt-6.2-sol",
+        "github-copilot/claude-sonnet-5.5"
+      ]
+    },
+    {
+      "id": "frontend",
+      "description": "Interfaces, componentes, CSS e acessibilidade.",
+      "chain": [
+        "github-copilot/claude-sonnet-5.5",
+        "openai/gpt-6.2-sol"
+      ]
+    },
+    {
+      "id": "testes",
+      "description": "Escreve e executa testes, reproduz bugs e relata falhas.",
+      "chain": [
+        "github-copilot/claude-haiku-5.5",
+        "openai/gpt-6-luna"
+      ],
+      "effort": "low"
+    },
+    {
+      "id": "revisor",
+      "description": "Revisa o código de outro agente, de preferência com outra família de modelo.",
+      "chain": [
+        "anthropic/claude-sonnet-5-5",
+        "github-copilot/claude-sonnet-5.5",
+        "openai/gpt-6.2-sol"
+      ],
+      "effort": "high",
+      "readOnly": true
+    },
+    {
+      "id": "rapido",
+      "description": "Tarefas triviais: commits, documentação curta, resumos e renomeações.",
+      "chain": [
+        "openai/gpt-6-luna",
+        "github-copilot/claude-haiku-5.5"
+      ],
+      "effort": "low"
+    },
+    {
+      "id": "fusion",
+      "description": "Análises e planos difíceis com Copilot Fusion. Somente leitura: não grava arquivos nem executa comandos. Receba o texto ou os caminhos necessários.",
+      "chain": [
+        "copilot-fusion/high",
+        "github-copilot/gpt-6.2-sol"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "task": "Trivial (commit, doc curta, resumo, renomear)",
+      "agent": "rapido"
+    },
+    {
+      "task": "Análise difícil ou segunda opinião com vários modelos (somente leitura)",
+      "agent": "fusion"
+    },
+    {
+      "task": "Arquitetura, decisão difícil ou pedido ambíguo",
+      "agent": "arquiteto"
+    },
+    {
+      "task": "Backend, API ou banco de dados",
+      "agent": "backend"
+    },
+    {
+      "task": "Frontend ou interface",
+      "agent": "frontend"
+    },
+    {
+      "task": "Testes e reprodução de bugs",
+      "agent": "testes"
+    },
+    {
+      "task": "Revisão de código",
+      "agent": "revisor"
+    }
+  ],
+  "copilot": {
+    "monthlyCredits": 21900,
+    "prices": {}
+  },
+  "planner": "fusion",
+  "projects": [
+    {
+      "name": "projeto-a",
+      "path": "/mnt/c/Users/usuario-windows/Documents/projeto-a"
+    },
+    {
+      "name": "projeto-b",
+      "path": "/mnt/c/Users/usuario-windows/Documents/projeto-b"
+    },
+    {
+      "name": "projeto-c",
+      "path": "/mnt/c/Users/usuario-windows/Documents/projeto-c"
+    },
+    {
+      "name": "projeto-d",
+      "path": "/mnt/c/Users/usuario-windows/Documents/projeto-d"
+    }
+  ]
+}
